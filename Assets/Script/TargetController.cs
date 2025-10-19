@@ -18,9 +18,9 @@ public class TargetController : BaseMovement
     private void Start()
     {        
         worldCamera = Camera.main;
-        Canvas canvas = GetComponentInChildren<Canvas>();
-        canvas.renderMode = RenderMode.WorldSpace;
-        canvas.worldCamera = worldCamera;
+        // Canvas canvas = GetComponentInChildren<Canvas>();
+        // canvas.renderMode = RenderMode.WorldSpace;
+        // canvas.worldCamera = worldCamera;
         baseSize = transform.localScale.x;
         currentSize = baseSize;
         moveSpeed = DataManager.instance.currentData.moveSpeed;

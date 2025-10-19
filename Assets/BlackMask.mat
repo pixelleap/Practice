@@ -117,7 +117,7 @@ Material:
     - _Parallax: 0.005
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Radius: 70
+    - _Radius: 200
     - _ReceiveShadows: 1
     - _Smoothness: 2
     - _SmoothnessTextureChannel: 0
@@ -133,6 +133,6 @@ Material:
     - _Color: {r: 0, g: 0, b: 0, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
-    - _Vector2: {r: 739, g: 1167.5002, b: 0, a: 0}
+    - _Vector2: {r: 573, g: 1350.6667, b: 0, a: 0}
     - _center: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
