@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -62,7 +63,7 @@ public class CreateRandom : MonoBehaviour
         GameObject target = Instantiate(targetPrefab, spawnPosition, Quaternion.identity);
         
         // 设置目标数字
-        Text numberText = target.GetComponentInChildren<Text>();
+        TextMeshPro numberText = target.GetComponentInChildren<TextMeshPro>();
         if (numberText != null)
         {
             numberText.text = targetNumber.ToString();

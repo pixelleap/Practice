@@ -58,11 +58,11 @@ public class DataManager : MonoBehaviour
         currentData.lightElementsTotal = 10;   // 发光体总数
         currentData.lightElementsCurrent = 0;
         currentData.lightElementsActive = 0;
-        currentData.minScale = 0.4f;
+        currentData.minScale = 0.35f;
         currentData.moveSpeed = 2f;
         currentData.smallerSpeed = 0.3f;
         currentData.lightElementTimeBonus = 3f; // 捕获发光体增加3秒
-        currentData.time = 60;                 // 初始时间60秒
+        currentData.time = 30;                 // 初始时间60秒
         currentData.isGameOver = false;
     }
 
