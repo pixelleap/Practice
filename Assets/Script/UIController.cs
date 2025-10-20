@@ -14,6 +14,7 @@ public class UIController : MonoBehaviour
     
     private void Start()
     {
+        Time.timeScale = 1;
         noticeText.text = "";
         StartCoroutine(UpdateTimer());
         restartButton.onClick.AddListener(RestartGame);
@@ -50,6 +51,7 @@ public class UIController : MonoBehaviour
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         DataManager.instance.InitializeGameData();
+        Time.timeScale = 1;
     }
 
     /// <summary>
@@ -80,5 +82,6 @@ public class UIController : MonoBehaviour
     {
         DataManager.instance.GameOver(isWin);
         noticeText.text = isWin ? "恭喜获胜！" : "时间到！游戏结束！";
+        Time.timeScale = 0;
     }
 }

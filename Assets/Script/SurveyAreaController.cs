@@ -9,7 +9,6 @@ public class SurveyAreaController : MonoBehaviour
 {
     public Camera mainCamera;
     
-    private CircleCollider2D circleCollider;
 
     private void Start()
     {
@@ -18,7 +17,6 @@ public class SurveyAreaController : MonoBehaviour
             mainCamera = Camera.main;
         }
 
-        circleCollider = GetComponent<CircleCollider2D>();
         
         // 设置标签以便其他物体识别
         gameObject.tag = "SurveyedArea";
@@ -26,20 +24,26 @@ public class SurveyAreaController : MonoBehaviour
 
     private void Update()
     {
-        // 跟随鼠标移动
-        Vector3 mouseWorldPos = mainCamera.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, 10));
+        // 获取鼠标屏幕坐标
+        Vector3 mouseScreenPos = Input.mousePosition;
+
+        // 校验鼠标坐标是否合法（排除无穷大/非数值）
+        if (float.IsInfinity(mouseScreenPos.x) || float.IsInfinity(mouseScreenPos.y)
+            || float.IsNaN(mouseScreenPos.x) || float.IsNaN(mouseScreenPos.y))
+        {
+            Debug.LogWarning("检测到无效鼠标坐标", this);
+            return;
+        }
+
+        // 限制鼠标坐标在屏幕范围内
+        mouseScreenPos.x = Mathf.Clamp(mouseScreenPos.x, 0, Screen.width);
+        mouseScreenPos.y = Mathf.Clamp(mouseScreenPos.y, 0, Screen.height);
+
+        // 转换屏幕坐标到世界坐标
+        Vector3 mouseWorldPos = mainCamera.ScreenToWorldPoint(new Vector3(mouseScreenPos.x, mouseScreenPos.y, 10));
+
+        // 更新物体位置（固定z=0，适配2D场景）
         transform.position = new Vector3(mouseWorldPos.x, mouseWorldPos.y, 0);
     }
 
-
-    public IEnumerator MouseMove()
-    {
-        while (true)
-        {
-            // 跟随鼠标移动
-            Vector3 mouseWorldPos = mainCamera.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, 10));
-            transform.position = new Vector3(mouseWorldPos.x, mouseWorldPos.y, 0);
-            yield return new WaitForSeconds(3f);
-        }
-    }
 }
